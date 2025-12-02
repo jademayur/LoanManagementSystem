@@ -1,0 +1,43 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<h2>Loan List</h2>
+<a class="btn btn-success" asp-action="Add"> Add New</a>
+<table class="table table-bordered table-striped mt-3">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Customer Name</th>
+            <th>Loan Date</th>
+            <th>Loan Amount</th>
+            <th>Due Date</th>
+            <th>Balance</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var loan in Model)
+        {
+            <tr>
+                <td>@loan.Id</td>
+                <td>@loan.Customer.Name</td>
+                <td>@loan.LoanDate</td>
+                <td>@loan.LoanAmount</td>
+                <td>@loan.DueDate</td>
+                <td>@loan.Balance</td>
+                <td>@loan.Status</td>
+                <td>
+                    <a class="btn btn-primary" asp-action="Edit" asp-route-id="@loan.Id">Edit</a>
+                    <a class="btn btn-secondary" asp-controller="Payment" asp-action="AddEdit" asp-route-loanId="@loan.Id">Payment</a>
+                    <form asp-controller="Loan" asp-action="Delete" asp-route-id="@loan.Id"
+                          method="post" style="display:inline;"
+                          onsubmit="return confirm('Are you sure you want to delete?');">
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
